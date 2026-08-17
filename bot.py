@@ -19,7 +19,7 @@ FFMPEG_OPTIONS = {
 }
 
 
-bot = commands.Bot(command_prefix="b!", intents=permissoes)
+bot = commands.Bot(command_prefix="b!", intents=permissoes, case_insensitive=True) 
 @bot.event
 async def on_ready():
     print("Estamos online!")
@@ -30,7 +30,7 @@ bot.remove_command("help")
 async def salve(ctx):
     await ctx.send("Salve!")
 
-@bot.command(aliases=["ola", "Ola", "Olá", "OLÁ", "OLA"])
+@bot.command(aliases=["ola"])
 async def olá(ctx):
     await ctx.send("Olá, tudo bem?")
 
@@ -122,6 +122,6 @@ async def stop(ctx):
 
 
 
-bot.run("TOKEN_BOT")
+bot.run("SEU_TOKEN")
 
 
